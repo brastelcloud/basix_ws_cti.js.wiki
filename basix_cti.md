@@ -77,8 +77,7 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
       - target_id: user/group id
       - target_name: user/group name
 
-  * bridged:
-      no extra data (see field other_uuid)
+  * bridged: no extra data (see field other_uuid)
 
   * voicemail:
       - target_type: 'user' or 'group'
@@ -103,8 +102,7 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
    *conference:
       - room_id
 
-  * plivo:
-      no extra data
+  * plivo: no extra data
 
    * park:
       - park_slot
