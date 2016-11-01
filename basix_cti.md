@@ -77,37 +77,37 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
       - target_id: user/group id
       - target_name: user/group name
 
-  *bridged:
+  * bridged:
       no extra data (see field other_uuid)
 
-  *voicemail:
-      -target_type: 'user' or 'group'
-      -target_id: user/group id
-      -target_name: user/group name
+  * voicemail:
+      - target_type: 'user' or 'group'
+      - target_id: user/group id
+      - target_name: user/group name
   
-  *checking_voicemail:
-      -target_name: user or group name
+  * checking_voicemail:
+      - target_name: user or group name
 
-  *calling_siptermination:
-      -url: URL being called
+  * calling_siptermination:
+      - url: URL being called
 
-  *calling_external:
-      -address: PSTN number
+  * calling_external:
+      - address: PSTN number
 
-  *ivr:
-      -ivr_id
+  * ivr:
+      - ivr_id
 
-  *system_operation:
-      -operation: 
+  * system_operation:
+      - operation: 
 
-  *conference:
-      -room_id
+   *conference:
+      - room_id
 
-  *plivo:
+  * plivo:
       no extra data
 
-   *park:
-      -park_slot
+   * park:
+      - park_slot
 
 
 ### TARGET_INFO specification
