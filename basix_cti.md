@@ -36,7 +36,7 @@ MessageParser.init({
 });
 ```
 
-Then, when a WS message is received, it should be passed to the method handle_message:
+Then, when a WS message is received, it should be passed to the method handle_message and it will call the callbacks as needed:
 ```
 ws_client.on('message', function(message) {
         MessageParser.handle_message(message);
