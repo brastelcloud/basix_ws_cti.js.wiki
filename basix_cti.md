@@ -15,7 +15,7 @@ For efficiency, event data is encoded in BERT format (http://bert-rpc.org/) so w
 
 ### Usage
 
-The message_parser object should be initialized with callbacks that will handle each event like this:
+The message_parser object should be initialized with callback functions that will handle each event like this:
 
 ```
 var MessageParser = require('basix_cti').message_parser;
@@ -36,7 +36,7 @@ MessageParser.init({
 });
 ```
 
-Then, when a WS message is received, it should be passed to the method handle_message and it will call the callbacks as needed:
+Then, when a WS message is received, it should be passed to the method handle_message and it will call the callback functions as needed:
 ```
 ws_client.on('message', function(message) {
         MessageParser.handle_message(message);
