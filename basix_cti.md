@@ -43,7 +43,7 @@ ws_client.on('message', function(message) {
 });
 ```
 
-We don't enforce a WebSocket implementation: you can chose whichever one you prefer or is available in your javascript environment and then passes whatever message you receive to method handle_message.
+We don't enforce a WebSocket implementation: you can chose whichever one you prefer or is available in your javascript environment and then pass whatever message you receive to method handle_message.
 So, you take care of connecting to the PBX server and handling disconnection/reconnection etc and just pass whatever data is received to our message_parser. 
 
 ### chan_info field specification
