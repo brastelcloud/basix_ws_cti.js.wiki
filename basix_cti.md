@@ -99,12 +99,12 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   * system_operation:
       - operation: 
 
-   * conference:
+  * conference:
       - room_id
 
   * plivo: no extra data
 
-   * park:
+  * park:
       - park_slot
 
 
