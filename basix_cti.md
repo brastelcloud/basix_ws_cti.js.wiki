@@ -73,19 +73,19 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   Possible states and data:
 
   **calling**
-    - target_type: 'user' or 'group'
-    - target_id: user/group id
-    - target_name: user/group name
+  * target_type: 'user' or 'group'
+  * target_id: user/group id
+  * target_name: user/group name
 
-  **bridged**: no extra data (see field other_uuid)
+  **bridged** no extra data (see field other_uuid)
 
-  * voicemail:
-      - target_type: 'user' or 'group'
-      - target_id: user/group id
-      - target_name: user/group name
+  **voicemail**
+    * target_type: 'user' or 'group'
+    * target_id: user/group id
+    * target_name: user/group name
   
-  * checking_voicemail:
-      - target_name: user or group name
+  **checking_voicemail**
+        * target_name: user or group name
 
   * calling_siptermination:
       - url: URL being called
