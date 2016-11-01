@@ -113,8 +113,8 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
 ### TARGET_INFO specification
   The chan_info.target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
 
-    * type: 'user' or 'group'
-    * id: user/group id
-    * name: user/group name
-    * address: address used to reach the user/group (usually the PSTN DID used to call the target).
+  * type: 'user' or 'group'
+  * id: user/group id
+  * name: user/group name
+  * address: address used to reach the user/group (usually the PSTN DID used to call the target).
 
