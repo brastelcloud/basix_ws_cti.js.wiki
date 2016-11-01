@@ -72,14 +72,14 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   Basic data in the fieds are: name (state name) and ts (timestamp when the channel entered the states)
   Possible states and data:
 
-  **calling**
-  * target_type: 'user' or 'group'
-  * target_id: user/group id
-  * target_name: user/group name
+  * **calling**
+    - target_type: 'user' or 'group'
+    - target_id: user/group id
+    - target_name: user/group name
 
-  **bridged** no extra data (see field other_uuid)
+  * **bridged** no extra data (see field other_uuid)
 
-  **voicemail**
+  * **voicemail**
     * target_type: 'user' or 'group'
     * target_id: user/group id
     * target_name: user/group name
