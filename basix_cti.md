@@ -48,23 +48,23 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
 
 ### chan_info field specification
 
-  1. uuid: Channel UUID (unique identifier)
-  2. direction: 'inbound' (call received by PBX) or 'outbound' (call initiated by PBX)
-  3. peer_location: 'internal' (peer from INSIDE the PBX, like in station to station calls) or 'external' (peer is at PSTN)
-  4. calling_name: name of caller (if available: usually, in station to station calls) 
-  5. calling_number: number of caller
-  6. called_number: number of callee
-  7. offer_timestamp: timestamp from epoch in microseconds when the channel was created
-  8. answer_timestamp: timestamp from epoch in microseconds when the channel was answered
-  9. hangup_timestamp: timestamp from epoch in microseconds when the channel was hangup
-  10. other_uuid: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
-  11. user_name: in case the peer in this channel is a user, this field will contain its user name
-  12. user_id: in case the peer in this channel is a user, this field will contain its user id
-  13. state: undefined or STATE_INFO (see below)
-  14. group_id: in case this channel was generated as part of a group call, this field will contain the group id
-  15. group_name: in case this channel was generated as part of a group call, this field will contain the group name
-  16. target: undefined or TARGET_INFO (see below)
-  17. last_event: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
+  * uuid: Channel UUID (unique identifier)
+  * direction: 'inbound' (call received by PBX) or 'outbound' (call initiated by PBX)
+  * peer_location: 'internal' (peer from INSIDE the PBX, like in station to station calls) or 'external' (peer is at PSTN)
+  * calling_name: name of caller (if available: usually, in station to station calls) 
+  * calling_number: number of caller
+  * called_number: number of callee
+  * offer_timestamp: timestamp from epoch in microseconds when the channel was created
+  * answer_timestamp: timestamp from epoch in microseconds when the channel was answered
+  * hangup_timestamp: timestamp from epoch in microseconds when the channel was hangup
+  * other_uuid: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
+  * user_name: in case the peer in this channel is a user, this field will contain its user name
+  * user_id: in case the peer in this channel is a user, this field will contain its user id
+  * state: undefined or STATE_INFO (see below)
+  * group_id: in case this channel was generated as part of a group call, this field will contain the group id
+  * group_name: in case this channel was generated as part of a group call, this field will contain the group name
+  * target: undefined or TARGET_INFO (see below)
+  * last_event: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
 
 ### STATE_INFO specification
 
@@ -72,49 +72,49 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   Basic data in the fieds are: name (state name) and ts (timestamp when the channel entered the states)
   Possible states and data:
 
-  1. calling:
-      *target_type: 'user' or 'group'
-      *target_id: user/group id
-      *target_name: user/group name
+    * calling:
+        *target_type: 'user' or 'group'
+        *target_id: user/group id
+        *target_name: user/group name
 
-  2. bridged:
-      no extra data (see field other_uuid)
+    * bridged:
+        no extra data (see field other_uuid)
 
-  3. voicemail:
-      *target_type: 'user' or 'group'
-      *target_id: user/group id
-      *target_name: user/group name
+    * voicemail:
+        *target_type: 'user' or 'group'
+        *target_id: user/group id
+        *target_name: user/group name
   
-  4. checking_voicemail:
-      *target_name: user or group name
+    * checking_voicemail:
+        *target_name: user or group name
 
-  5. calling_siptermination:
-      *url: URL being called
+    * calling_siptermination:
+        *url: URL being called
 
-  6. calling_external:
-      *address: PSTN number
+    * calling_external:
+        *address: PSTN number
 
-  7. ivr:
-      *ivr_id
+    * ivr:
+        *ivr_id
 
-  8. system_operation:
-      *operation: 
+    * system_operation:
+        *operation: 
 
-  9. conference:
-      *room_id
+    * conference:
+        *room_id
 
-  10. plivo:
-      no extra data
+    * plivo:
+        no extra data
 
-  11. park:
-      *park_slot
+    * park:
+        *park_slot
 
 
 ### TARGET_INFO specification
   The chan_info.target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
 
-  *type: 'user' or 'group'
-  *id: user/group id
-  *name: user/group name
-  *address: address used to reach the user/group (usually the PSTN DID used to call the target).
+    * type: 'user' or 'group'
+    * id: user/group id
+    * name: user/group name
+    * address: address used to reach the user/group (usually the PSTN DID used to call the target).
 
