@@ -1,11 +1,10 @@
-# basix_cti
+The basix_cti is a library that permits to interact with Basix PBXes.
 
-Library to permit to interact with Basix PBXes.
 For now the library provides a single object message_parser that converts received WebSocket messages into javascript objects.
 
 ## message_parser
 
-You can connect to your Basix PBX using WebSockets and get notified of events that happen in it. 
+You can connect to your Basix PBX using WebSockets and get notified of events as they happen in it. 
 
 For efficiency, event data is encoded in BERT format (http://bert-rpc.org/) so we provide a message_parser to decode this data into a javascript object.
 
