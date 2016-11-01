@@ -60,13 +60,13 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   * **other_uuid**: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
   * **user_name**: in case the peer in this channel is a user, this field will contain its user name
   * **user_id**: in case the peer in this channel is a user, this field will contain its user id
-  * **state**: undefined or STATE_INFO (see below)
+  * **state**: undefined or state_info object (see below)
   * **group_id**: in case this channel was generated as part of a group call, this field will contain the group id
   * **group_name**: in case this channel was generated as part of a group call, this field will contain the group name
-  * **target**: undefined or TARGET_INFO (see below)
+  * **target**: undefined or target_info object (see below)
   * **last_event**: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
 
-### STATE_INFO specification
+### state_info specification
 
   The chan_info.state field will inform the current state the channel is in. Based on it, it will be possible to know if a channel is ringing a user/group, or being processed by IVR, or accessing voicemail etc.
   Basic data in the fieds are: name (state name) and ts (timestamp when the channel entered the states)
@@ -108,7 +108,7 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
     - park_slot
 
 
-### TARGET_INFO specification
+### target_info specification
   The chan_info.target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
 
   * **type**: 'user' or 'group'
