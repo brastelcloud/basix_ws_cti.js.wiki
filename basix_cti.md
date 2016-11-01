@@ -48,23 +48,23 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
 
 ### chan_info field specification
 
-  * uuid: Channel UUID (unique identifier)
-  * direction: 'inbound' (call received by PBX) or 'outbound' (call initiated by PBX)
-  * peer_location: 'internal' (peer from INSIDE the PBX, like in station to station calls) or 'external' (peer is at PSTN)
-  * calling_name: name of caller (if available: usually, in station to station calls) 
-  * calling_number: number of caller
-  * called_number: number of callee
-  * offer_timestamp: timestamp from epoch in microseconds when the channel was created
-  * answer_timestamp: timestamp from epoch in microseconds when the channel was answered
-  * hangup_timestamp: timestamp from epoch in microseconds when the channel was hangup
-  * other_uuid: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
-  * user_name: in case the peer in this channel is a user, this field will contain its user name
-  * user_id: in case the peer in this channel is a user, this field will contain its user id
-  * state: undefined or STATE_INFO (see below)
-  * group_id: in case this channel was generated as part of a group call, this field will contain the group id
-  * group_name: in case this channel was generated as part of a group call, this field will contain the group name
-  * target: undefined or TARGET_INFO (see below)
-  * last_event: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
+  * **uuid**: Channel UUID (unique identifier)
+  * **direction**: 'inbound' (call received by PBX) or 'outbound' (call initiated by PBX)
+  * **peer_location**: 'internal' (peer from INSIDE the PBX, like in station to station calls) or 'external' (peer is at PSTN)
+  * **calling_name**: name of caller (if available: usually, in station to station calls) 
+  * **calling_number**: number of caller
+  * **called_number**: number of callee
+  * **offer_timestamp**: timestamp from epoch in microseconds when the channel was created
+  * **answer_timestamp**: timestamp from epoch in microseconds when the channel was answered
+  * **hangup_timestamp**: timestamp from epoch in microseconds when the channel was hangup
+  * **other_uuid**: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
+  * **user_name**: in case the peer in this channel is a user, this field will contain its user name
+  * **user_id**: in case the peer in this channel is a user, this field will contain its user id
+  * **state**: undefined or STATE_INFO (see below)
+  * **group_id**: in case this channel was generated as part of a group call, this field will contain the group id
+  * **group_name**: in case this channel was generated as part of a group call, this field will contain the group name
+  * **target**: undefined or TARGET_INFO (see below)
+  * **last_event**: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
 
 ### STATE_INFO specification
 
@@ -111,8 +111,8 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
 ### TARGET_INFO specification
   The chan_info.target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
 
-  * type: 'user' or 'group'
-  * id: user/group id
-  * name: user/group name
-  * address: address used to reach the user/group (usually the PSTN DID used to call the target).
+  * **type**: 'user' or 'group'
+  * **id**: user/group id
+  * **name**: user/group name
+  * **address**: address used to reach the user/group (usually the PSTN DID used to call the target).
 
