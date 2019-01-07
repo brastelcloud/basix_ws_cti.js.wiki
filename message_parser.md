@@ -1,10 +1,11 @@
 ### Overview
 
-You can connect to your Basix PBX using WebSockets and get notified of events as they happen in it. 
+You can connect to your Basix PBX using WebSockets and get notified of messages as they happen in it. 
 
-For efficiency, event data is encoded in BERT format (http://bert-rpc.org/) so we provide this message_parser to decode this data into a javascript object.
+For efficiency, message data is encoded in BERT format (http://bert-rpc.org/) so we provide this message_parser to decode this data into a javascript object.
 
-You get notification of changes in elements your PBX. This includes channels being created/destroyed, being put into and put out of ring queues, being parked/unparked and notification of core database element changes (users, groups, group_members and terminals).
+Basically, the messages notifies you of changes in elements your PBX.
+This includes channels being created/destroyed, being put into and put out of ring queues, being parked/unparked and notification of core database element changes (users, groups, group_members and terminals).
 
 ### Elements
   - channel: an ordinary channel. If you connect using you API token you will be notified of events in all channels in the PBX. If you connect using session authentication (meaning a user is identified), you will be notified only about channels that belong to calls related to that user (channel.user_id = YOUR_USER_ID) unless you specify ws_cti?full_events=true in the connection URL (but only allowed for pbx admins).
@@ -15,13 +16,13 @@ You get notification of changes in elements your PBX. This includes channels bei
   - group_member: a group membership relation in the pbx
   - terminal: a terminal in the pbx
 
-### Events
+### Messages
   - initial_info: notifies current state of all elements of the same category present in the PBX. It is an array of element objects. This is sent once immediately after the WS connection is established for each element category mentioned above.
   - info_event: notifies when an element is added/updated/removed.
 
 ### Usage
 
-The message_parser object should be initialized with callback functions that will handle each event like this:
+The message_parser object should be initialized with callback functions that will handle each message like this:
 
 ```
 var MessageParser = require('basix_cti').message_parser;
@@ -31,8 +32,9 @@ MessageParser.init({
                 console.log("on_initial_info for " + element_name);
                 console.dir(data);
         },
-        on_info_event: function(element_name, data) {
-                console.log("on_info_event for " + element_name);
+
+        on_info_event: function(element_name, data, event_name) {
+                console.log(`on_info_event for ${element_name} (${event_name})`);
                 console.dir(data);
         },
 });
@@ -48,39 +50,219 @@ ws_client.on('message', function(message) {
 We don't enforce a WebSocket implementation: you can chose whichever one you prefer or is available in your javascript environment and then pass whatever message you receive to method handle_message.
 So, you take care of connecting to the PBX server and handling disconnection/reconnection etc and just pass whatever data is received to our message_parser. 
 
-### chan_info field specification
+### Element field specification
 
-  * **uuid**: Channel UUID (unique identifier)
-  * **direction**: 'inbound' (call received by PBX) or 'outbound' (call initiated by PBX)
-  * **peer_location**: 'internal' (peer from INSIDE the PBX, like in station to station calls) or 'external' (peer is at PSTN)
-  * **calling_name**: name of caller (if available: usually, in station to station calls) 
-  * **calling_number**: number of caller
-  * **called_number**: number of callee
-  * **offer_timestamp**: timestamp from epoch in microseconds when the channel was created
-  * **answer_timestamp**: timestamp from epoch in microseconds when the channel was answered
-  * **hangup_timestamp**: timestamp from epoch in microseconds when the channel was hangup
-  * **other_uuid**: in case this channel is connected/bridged to another channel, this field will contain the UUID of the other channel
-  * **user_name**: in case the peer in this channel is a user, this field will contain its user name
-  * **user_id**: in case the peer in this channel is a user, this field will contain its user id
-  * **state**: undefined or state_info object (see below)
-  * **group_id**: in case this channel was generated as part of a group call, this field will contain the group id
-  * **group_name**: in case this channel was generated as part of a group call, this field will contain the group name
-  * **target**: undefined or target_info object (see below)
-  * **last_event**: last event that happened in this channel causing this event: NEW_CHANNEL (incoming channel created), CHANNEL_ORIGINATE (outgoing channel created), CHANNEL_ANSWER, CHANNEL_HANGUP, CHANNEL_BRIDGE, CHANNEL_PARK (channel was parked in the PBX. This is not Park/Unpark in park slots), CHANNEL_APPLICATION (channel state has changed)
+## channel
+  * **uuid**: uuid of the channel
+  * **direction**: 'inbound' (call offered to PBX) or 'outbound' (call offered by PBX)
+  * **peer_location**: 'internal' |
+  * **calling_name**: diplay name of calling party
+  * **calling_number**: calling number of calling party
+  * **called_number**: called/destination number
+  * **offer_timestamp**: timestamp in microseconds when the call was offered
+  * **answer_timestamp**: timestamp in microseconds when the call was answered
+  * **hangup_timestamp**: timestamp in microseconds when the call was terminated
+  * **other_uuid**: if the channel.state is "bridged" (meaning, connected to another channel), this will contain the uuid of the other channel. Also if this channel was created as Leg2 of another channel, this will contain the uuid of the other leg.
+  * **user_id**: id of user in this channel (if applicable).
+  * **state**: current state of the channel (calling group, calling user, ivr, etc). Further details down below.
+  * **group_id**: if of group that owns this channel (if applicable).
+  * **target**: if direction is 'inbound' this will contain the target (user, group etc of the call).
+  * **origination**: if this was craeted by Basix API call, it will contain details about the method call
+  * **end_user**: if there is an end-user in this channel, this will contain its id, name, organization and avatar (if provided by integrated HDS/CRM system).
+  * **tags**: will contain things like indicators for call center operation like 'monitoring_required'
+  * **last_bridged_user_id**: in case this is a channel for an end-user it will containg the id of the last user that was bridged to it.
+  * **last_event**: last event that happened in the channel (just for basix deve internal troubleshooting).
 
-### state_info specification
+Ex:
+```
+{ uuid: '5714495a-b8a1-4fff-8420-78648863ecd1',
+  direction: 'inbound',
+  peer_location: 'external',
+  calling_name: '0312341234',
+  calling_number: '0312341234',
+  called_number: '10001111',
+  offer_timestamp: 1546839040024071,
+  answer_timestamp: undefined,
+  hangup_timestamp: undefined,
+  other_uuid: undefined,
+  user_id: undefined,
+  state:
+   { ts: 1546839040035125,
+     name: 'calling',
+     data:
+      { target_location: 'int',
+        target_type: 'group',
+        group_type: 'ring',
+        group_id: 10001111 } },
+  group_id: undefined,
+  target: undefined,
+  origination: undefined,
+  end_user: undefined,
+  tags: undefined,
+  last_bridged_user_id: undefined,
+  last_event: 'STATE_CHANGE'
+}
 
-  The chan_info.state field will inform the current state the channel is in. Based on it, it will be possible to know if a channel is ringing a user/group, or being processed by IVR, or accessing voicemail etc.
+```
+
+## parked_channel 
+
+(field descriptions are the same as element for channel)
+
+  * **uuid**
+  * **state**
+  * **peer_number**
+  * **end_user**
+Ex:
+```
+{
+  uuid: '5714495a-b8a1-4fff-8420-78648863ecd1',
+  state:
+   { ts: 1546839050549316,
+     name: 'park',
+     data: { slot: 901, parker_id: 10001001, parker_name: 'user1' } },
+  peer_number: '0312341234',
+  end_user: undefined 
+}
+```
+
+## queued_channel
+
+(field descriptions are the same as element for channel)
+
+  * **uuid**
+  * **state**
+  * **peer_number**
+  * **end_user**
+Ex:
+```
+{ uuid: '5714495a-b8a1-4fff-8420-78648863ecd1',
+  state:  { ts: 1546839040035125,
+     name: 'calling',
+     data:
+      { target_location: 'int',
+        target_type: 'group',
+        group_type: 'ring',
+        group_id: 10001111 } },
+  peer_number: '0312341234',
+  end_user: undefined
+}
+```
+
+## user 
+
+  * **id**
+  * **name**
+  * **fwd_always_status**
+  * **do_not_disturb_status**
+  * **language**
+  * **main_extension**
+  * **presence**
+  * **role**
+  * **park_group**
+  * **mwi_target**
+  * **flags**
+  * **followme**
+  * **email**
+  * **avatar**
+  * **label**
+  * **mwi**: will contain counters of new/saved messages in user's voicemail box.
+
+Ex:
+```
+{ 
+  id: 10001000,
+  name: 'admin',
+  fwd_always_status: 0,
+  do_not_disturb_status: 0,
+  language: 0,
+  main_extension: '1000',
+  presence: 0,
+  role: 100,
+  park_group: 0,
+  mwi_target: undefined,
+  flags: 0,
+  followme: undefined,
+  email: 'admin@test1.com',
+  avatar: undefined,
+  label: 'ユーザ・10001000',
+  mwi: ''
+}
+```
+## group_info
+
+  * **id**
+  * **name**
+  * **type**: 0 (ring) or 1 (hunt)
+  * **language**
+  * **main_extension**
+  * **queue**
+  * **label**
+  * **mwi**: will contain counters of new/saved messages in group's voicemail box.
+
+Ex:
+```
+{
+  id: 10001111,
+  name: 'group1',
+  type: 0,
+  language: 0,
+  main_extension: '1111',
+  queue: 0,
+  label: 'グループ・10001111',
+  mwi: '' 
+},
+```
+
+## group_member
+
+  * **id**
+  * **group_id**
+  * **user_id**
+  * **priority**
+  * **login_status**
+  * **role**
+
+Ex:
+```
+{ 
+  id: 110001001,
+  group_id: 10001111,
+  user_id: 10001001,
+  priority: 0,
+  login_status: 0,
+  role: 0
+},
+```
+
+## terminal
+
+(obs: to be implemented in the future)
+
+  * **id**
+  * **name**
+  * **assoc_user_id**
+  * **type**
+  * **user_agent**
+  * **registered**
+
+
+### channel state specification
+
+  The channel/queued_channel/parked_channel state field will inform the current state the channel is in. Based on it, it will be possible to know if a channel is ringing a user/group, or being processed by IVR, or accessing voicemail etc.
   Base data in the field is:
   * **name** (state name) 
   * **ts** (timestamp when the channel entered the state)
 
-### states and specific data
+## states and specific data
 
   * **calling**
-    - target_type: 'user' or 'group'
-    - target_id: user/group id
-    - target_name: user/group name
+    - target_location: 'ext' or 'int'
+    - target_type: 'user' or 'group' or 'pstn' or 'bridged_endpoint'
+    - user_id: (if applicable)
+    - group_id: (if applicable)
+    - group_type: (if applicable)
+    - address: in case of 'pstn' and 'bridged_endpoint'
 
   * **bridged** (no extra data (see field other_uuid))
 
@@ -95,9 +277,6 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   * **calling_siptermination**
     - url: URL being called
 
-  * **calling_external**
-    - address: PSTN number
-
   * **ivr**
     - ivr_id
 
@@ -107,17 +286,24 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   * **conference**
     - room_id
 
-  * **plivo** (no extra data)
+  * **xml_ivr** (no extra data)
 
   * **park**
-    - park_slot
+    - slot
 
 
-### target_info specification
-  The chan_info.target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
+### channel target field specification
+  The channel/queued_channel/parked_channel target field contains data about the internal target of the channel (a target is a user or a group in the PBX):
 
   * **type**: 'user' or 'group'
   * **id**: user/group id
   * **name**: user/group name
   * **address**: address used to reach the user/group (usually the PSTN DID used to call the target).
 
+### channel end_user field specification
+  The channel/queued_channel/parked_channel end_user field contains data about the end-user (customer) in that channel.
+
+  * **id**
+  * **name**
+  * **organization**
+  * **avatar**
