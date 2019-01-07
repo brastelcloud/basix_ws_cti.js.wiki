@@ -93,7 +93,8 @@ Ex:
       { target_location: 'int',
         target_type: 'group',
         group_type: 'ring',
-        group_id: 10001111 } },
+        group_id: 10001111,
+        group_queue_id: 'group1' } },
   group_id: undefined,
   target: undefined,
   origination: undefined,
@@ -143,7 +144,8 @@ Ex:
       { target_location: 'int',
         target_type: 'group',
         group_type: 'ring',
-        group_id: 10001111 } },
+        group_id: 10001111,
+        group_queue_id: 'group1' } },
   peer_number: '0312341234',
   end_user: undefined
 }
