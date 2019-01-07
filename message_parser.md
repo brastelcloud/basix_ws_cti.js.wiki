@@ -301,7 +301,7 @@ Ex:
   * **address**: address used to reach the user/group (usually the PSTN DID used to call the target).
 
 ### channel end_user field specification
-  The channel/queued_channel/parked_channel end_user field contains data about the end-user (customer) in that channel.
+  The channel/queued_channel/parked_channel end_user field contains data about the end-user (customer) in that channel (provided by HelpDesk/CRM system):
 
   * **id**
   * **name**
