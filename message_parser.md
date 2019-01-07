@@ -4,10 +4,20 @@ You can connect to your Basix PBX using WebSockets and get notified of events as
 
 For efficiency, event data is encoded in BERT format (http://bert-rpc.org/) so we provide this message_parser to decode this data into a javascript object.
 
+You get notification of changes in elements your PBX. This includes channels being created/destroyed, being put into and put out of ring queues, being parked/unparked and notification of core database element changes (users, groups, group_members and terminals).
+
+### Elements
+  - channel: an ordinary channel. If you connect using you API token you will be notified of events in all channels in the PBX. If you connect using session authentication (meaning a user is identified), you will be notified only about channels that belong to calls related to that user (channel.user_id = YOUR_USER_ID) unless you specify ws_cti?full_events=true in the connection URL (but only allowed for pbx admins).
+  - queued_channel: a channel that was put into a ring queue.
+  - parked_channel: a channel that was parked on a parking slot.
+  - user: a user in the pbx
+  - group: a group in the pbx
+  - group_member: a group membership relation in the pbx
+  - terminal: a terminal in the pbx
+
 ### Events
-  - initial_chan_info: notifies current state of all channels present in the PBX. It is an array of chan_info objects. This is sent once immediately after the WS connection is established.
-  - chan_info: notifies when a channel event happens like CHANNEL_ANSWER, CHANNEL_HANGUP etc.
-  - mwi_info (Message Waiting Indication): update of a voicemail box status (number of messages waiting)
+  - initial_info: notifies current state of all elements of the same category present in the PBX. It is an array of element objects. This is sent once immediately after the WS connection is established for each element category mentioned above.
+  - info_event: notifies when an element is added/updated/removed.
 
 ### Usage
 
@@ -17,18 +27,14 @@ The message_parser object should be initialized with callback functions that wil
 var MessageParser = require('basix_cti').message_parser;
 
 MessageParser.init({
-        on_initial_chan_info: function(data) {
-                console.log("initial_chan_info:");
+        on_initial_info: function(element_name, data) {
+                console.log("on_initial_info for " + element_name);
                 console.dir(data);
         },
-        on_chan_info: function(data) {
-                console.log("chan_info:");
+        on_info_event: function(element_name, data) {
+                console.log("on_info_event for " + element_name);
                 console.dir(data);
         },
-        on_mwi_info: function(data) {
-                console.log("mwi_info:");
-                console.dir(data);
-        }
 });
 ```
 
