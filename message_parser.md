@@ -4,11 +4,11 @@ You can connect to your Basix PBX using WebSockets and get notified of messages 
 
 For efficiency, message data is encoded in BERT format (http://bert-rpc.org/) so we provide this message_parser to decode this data into a javascript object.
 
-Basically, the messages notifies you of changes in elements your PBX.
+Basically, the messages notifies you of changes in elements in your Basix PBX.
 This includes channels being created/destroyed, being put into and put out of ring queues, being parked/unparked and notification of core database element changes (users, groups, group_members and terminals).
 
 ### Elements
-  - channel: an ordinary channel. If you connect using you API token you will be notified of events in all channels in the PBX. If you connect using session authentication (meaning a user is identified), you will be notified only about channels that belong to calls related to that user (channel.user_id = YOUR_USER_ID) unless you specify ws_cti?full_events=true in the connection URL (but only allowed for pbx admins).
+  - channel: an ordinary channel. If you connect using you API token you will be notified of events in all channels in the PBX. If you connect using session authentication (meaning a user is identified), you will be notified only about channels related to that user (channel.user_id = SESSION_USER_ID) unless you specify ws_cti?full_events=true in the connection URL (restricted to pbx admins).
   - queued_channel: a channel that was put into a ring queue.
   - parked_channel: a channel that was parked on a parking slot.
   - user: a user in the pbx
@@ -237,7 +237,8 @@ Ex:
 
 ## terminal
 
-(obs: to be implemented in the future)
+This will permit to identify user's SIP terminals, their registration status and User-Agent
+(obs: implementation pending)
 
   * **id**
   * **name**
@@ -254,7 +255,7 @@ Ex:
   * **name** (state name) 
   * **ts** (timestamp when the channel entered the state)
 
-## states and specific data
+## state names and their specific data
 
   * **calling**
     - target_location: 'ext' or 'int'
