@@ -19,7 +19,8 @@ This includes channels being created/destroyed, being put into and put out of ri
 ### Messages
   - initial_info: notifies current state of all elements of the same category present in the PBX. It is an array of element objects. This is sent once immediately after the WS connection is established for each element category mentioned above.
   - info_event: notifies when an element is added/updated/removed.
-
+  - system_msg: an internal message. It can be: 'connection_limit_reached' (maximum number of cti_connections for the user has been reached) or 'connection_replaced' (connection was closed because another connection was forced).
+  - msg: a generic message (user level) sent by user/admin (not tested)
 ### Usage
 
 The message_parser object should be initialized with callback functions that will handle each message like this:
@@ -36,6 +37,9 @@ MessageParser.init({
         on_info_event: function(element_name, data, event_name) {
                 console.log(`on_info_event for ${element_name} (${event_name})`);
                 console.dir(data);
+        },
+        on_system_msg: function(msg) {
+                console.log(`on_system_msg: ${msg}`);
         },
 });
 ```
