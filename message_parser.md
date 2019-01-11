@@ -28,7 +28,7 @@ The message_parser object should be initialized with callback functions that wil
 ```
 var MessageParser = require('basix_cti').message_parser;
 
-MessageParser.init({
+var callbacks = {
         on_initial_info: function(element_name, data) {
                 console.log("on_initial_info for " + element_name);
                 console.dir(data);
@@ -41,8 +41,18 @@ MessageParser.init({
         on_system_msg: function(msg) {
                 console.log(`on_system_msg: ${msg}`);
         },
-});
+};
+
+var opts = {
+        base_url: "https://xyz.com"
+};
+
+MessageParser.init(callbacks, opts)
+
 ```
+
+If you specify opts.base_url, avatar values will be prefixed with it in case of relative URLs.
+
 
 Then, when a WS message is received, it should be passed to the method handle_message and it will call the callback functions as needed:
 ```
