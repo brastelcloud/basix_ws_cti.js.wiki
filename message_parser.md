@@ -213,7 +213,8 @@ Ex:
   * **language**
   * **main_extension**
   * **queue**
-  * **label**
+  * **label**,
+  * **flags**,
   * **mwi**: will contain counters of new/saved messages in group's voicemail box.
 
 Ex:
@@ -226,6 +227,7 @@ Ex:
   main_extension: '1111',
   queue: 0,
   label: 'グループ・10001111',
+  flags: 4,
   mwi: '' 
 },
 ```
