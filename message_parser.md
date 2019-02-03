@@ -329,7 +329,7 @@ This will permit to identify user's SIP terminals, their registration status and
   * **organization**
   * **avatar**
 
-### channel other_info field specification
+### channel other_info field specification (this will contain a summary of the info of the other related channel)
   * **type**: 'user' or 'end_user'
   * **direction**: 'inbound' or 'outbound'
   * **peer_location**: 'internal' or 'external'
