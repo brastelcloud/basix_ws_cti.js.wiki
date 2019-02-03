@@ -334,7 +334,7 @@ This will permit to identify user's SIP terminals, their registration status and
   * **direction**: 'inbound' or 'outbound'
   * **peer_location**: 'internal' or 'external'
   * **address**: Address of the peer in the other channel (PSTN Number or terminal name)
-  * **offer_timestamp** (time at the time the channel was created. If undefined, this means the channel was not created yet)
+  * **offer_timestamp** (instant at the time the channel was created. If undefined, this means the channel was not created yet)
 
 Then depending if type is 'user' or 'end_user' we will have:
   * **user_id**
