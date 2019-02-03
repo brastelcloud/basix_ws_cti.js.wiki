@@ -339,4 +339,4 @@ This will permit to identify user's SIP terminals, their registration status and
 Then depending if type is 'user' or 'end_user' we will have:
   * **user_id**
 or
-  * **end_user** (see previous specication above).
+  * **end_user** (see previous specification above).
