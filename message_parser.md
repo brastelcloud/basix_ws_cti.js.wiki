@@ -86,6 +86,7 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
   * **tags**: will contain things like indicators for call center operation like 'monitoring_required'
   * **last_bridged_user_id**: in case this is a channel for an end-user it will containg the id of the last user that was bridged to it.
   * **last_event**: last event that happened in the channel (just for basix deve internal troubleshooting).
+  * **other_info**: summary data of the other channel this one is related to (due Leg2 origination or state 'bridged')
 
 Ex:
 ```
@@ -115,7 +116,8 @@ Ex:
   end_user: undefined,
   tags: undefined,
   last_bridged_user_id: undefined,
-  last_event: 'STATE_CHANGE'
+  last_event: 'STATE_CHANGE',
+  other_info: undefined
 }
 
 ```
@@ -326,3 +328,15 @@ This will permit to identify user's SIP terminals, their registration status and
   * **name**
   * **organization**
   * **avatar**
+
+### channel other_info field specification
+  * **type**: 'user' or 'end_user'
+  * **direction**: 'inbound' or 'outbound'
+  * **peer_location**: 'internal' or 'external'
+  * **address**: Address of the peer in the other channel (PSTN Number or terminal name)
+  * **offer_timestamp**
+
+Then depending if type is 'user' or 'end_user' we will have:
+  * **user_id**
+or
+  * **end_user** (see previous specication above).
