@@ -322,16 +322,11 @@ This will permit to identify user's SIP terminals, their registration status and
   * **address**: address used to reach the user/group (usually the PSTN DID used to call the target).
 
 ### channel end_user field specification
-  The channel/queued_channel/parked_channel end_user field contains data about the end-user (customer) in that channel (provided by HelpDesk/CRM system):
-
-  * **id**
-  * **name**
-  * **organization**
-  * **avatar**
+  The channel/queued_channel/parked_channel end_user field contains data about the end-user (customer) in that channel (provided by HelpDesk/CRM system). Since more than one end_user might be identified by the HelpDesk/CRM system, the data will shou up as : 
+  * **count**: number of end_users
+  * **items**: array of end_user items with fields **id**, **name**, **organization**, **avatar**
 
 But if more than one end_user is identified by the HelpDesk/CRM system , instead we will have:
-  * **count**: number of end_users
-  * **items**: array of end_user items as specified above
 
 
 ### channel other_info field specification (this will contain a summary of the info of the other related channel)
