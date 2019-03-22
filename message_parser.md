@@ -217,6 +217,7 @@ Ex:
   * **queue**
   * **label**,
   * **flags**,
+  * **check_login_status**,
   * **mwi**: will contain counters of new/saved messages in group's voicemail box.
 
 Ex:
