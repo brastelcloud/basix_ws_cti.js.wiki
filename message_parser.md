@@ -67,7 +67,7 @@ So, you take care of connecting to the PBX server and handling disconnection/rec
 ### Element field specification
 
 ## channel
-  * **uuid**: uuid of the channel
+  * **uuid**: uuid of the channel (for calls created by the PBX, this is the same as the SIP Call-ID. For calls received by the PBX this is different from the SIP Call-ID).
   * **direction**: 'inbound' (call offered to PBX) or 'outbound' (call offered by PBX)
   * **peer_location**: 'internal' |
   * **calling_name**: diplay name of calling party
